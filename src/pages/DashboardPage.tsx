@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useIssuesContext } from '../context/IssuesContext';
+import { useDebounce } from '../hooks/useDebounce';
 import { buildAssetRows, filterRows, sortRows } from '../lib/assetRows';
 import type { SeverityFilter, SortBy } from '../lib/assetRows';
 import { AssetsTable } from '../components/AssetsTable';
@@ -16,14 +17,17 @@ export function DashboardPage() {
   const [severity, setSeverity] = useState<SeverityFilter>('all');
   const [sortBy, setSortBy] = useState<SortBy>('riskScore');
 
+  // The search box shows every key press; filtering uses the debounced value.
+  const debouncedSearch = useDebounce(search, 300);
+
   // Only recalculate when the data or a choice changes.
   const allRows = useMemo(
     () => buildAssetRows(assets, issues),
     [assets, issues],
   );
   const rows = useMemo(
-    () => sortRows(filterRows(allRows, search, severity), sortBy),
-    [allRows, search, severity, sortBy],
+    () => sortRows(filterRows(allRows, debouncedSearch, severity), sortBy),
+    [allRows, debouncedSearch, severity, sortBy],
   );
 
   function clearFilters() {
