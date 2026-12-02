@@ -1,5 +1,7 @@
-import { SEVERITIES } from '../types';
+import { SEVERITIES, SEVERITY_LABELS } from '../types';
 import { Button } from './ui/Button';
+import { Card } from './ui/Card';
+import styles from './Filters.module.css';
 import { SORT_OPTIONS } from '../lib/assetRows';
 import type { SeverityFilter, SortBy } from '../lib/assetRows';
 
@@ -27,55 +29,57 @@ export function Filters({
   const hasFilters = search !== '' || severity !== 'all';
 
   return (
-    <div className="filters" role="search">
-      <div className="field field--wide">
-        <label htmlFor="search">Search</label>
-        <input
-          id="search"
-          type="search"
-          placeholder="Asset, team, issue or CVE"
-          value={search}
-          onChange={(event) => onSearchChange(event.target.value)}
-        />
-      </div>
+    <Card className={styles.filters}>
+      <div className={styles.row} role="search">
+        <div className={`${styles.field} ${styles.wide}`}>
+          <label htmlFor="search">Search</label>
+          <input
+            id="search"
+            type="search"
+            placeholder="Asset, team, issue or CVE"
+            value={search}
+            onChange={(event) => onSearchChange(event.target.value)}
+          />
+        </div>
 
-      <div className="field">
-        <label htmlFor="severity">Severity</label>
-        <select
-          id="severity"
-          value={severity}
-          // A <select> value is always a plain string; we know it's one of our options.
-          onChange={(event) =>
-            onSeverityChange(event.target.value as SeverityFilter)
-          }
-        >
-          <option value="all">All</option>
-          {SEVERITIES.map((level) => (
-            <option key={level} value={level}>
-              {level[0].toUpperCase() + level.slice(1)}
-            </option>
-          ))}
-        </select>
-      </div>
+        <div className={styles.field}>
+          <label htmlFor="severity">Severity</label>
+          <select
+            id="severity"
+            value={severity}
+            // A <select> value is always a plain string; we know it's one of our options.
+            onChange={(event) =>
+              onSeverityChange(event.target.value as SeverityFilter)
+            }
+          >
+            <option value="all">All</option>
+            {SEVERITIES.map((level) => (
+              <option key={level} value={level}>
+                {SEVERITY_LABELS[level]}
+              </option>
+            ))}
+          </select>
+        </div>
 
-      <div className="field">
-        <label htmlFor="sort">Sort by</label>
-        <select
-          id="sort"
-          value={sortBy}
-          onChange={(event) => onSortChange(event.target.value as SortBy)}
-        >
-          {Object.entries(SORT_OPTIONS).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </div>
+        <div className={styles.field}>
+          <label htmlFor="sort">Sort by</label>
+          <select
+            id="sort"
+            value={sortBy}
+            onChange={(event) => onSortChange(event.target.value as SortBy)}
+          >
+            {Object.entries(SORT_OPTIONS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
 
-      <Button variant="secondary" onClick={onClear} disabled={!hasFilters}>
-        Clear filters
-      </Button>
-    </div>
+        <Button variant="secondary" onClick={onClear} disabled={!hasFilters}>
+          Clear filters
+        </Button>
+      </div>
+    </Card>
   );
 }

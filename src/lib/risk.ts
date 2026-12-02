@@ -1,6 +1,7 @@
 // Business rules for prioritizing issues.
 // Plain functions, so they are easy to test and reuse.
 import type { Issue, Severity } from '../types';
+import { SEVERITIES } from '../types';
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -54,4 +55,29 @@ export function daysOpen(
 // Example: a critical issue is fine on day 7 and overdue on day 8.
 export function isOverdue(issue: DatedIssue, now: Date = new Date()): boolean {
   return isActive(issue) && daysOpen(issue, now) > SLA_DAYS[issue.severity];
+}
+
+export interface ScorePart {
+  severity: Severity;
+  count: number; // how many active issues of this severity
+  points: number; // count × points per issue
+}
+
+// Explains a risk score: one part per severity that has active issues,
+// most severe first. Example: [{ severity: 'critical', count: 1, points: 10 }, ...]
+export function scoreBreakdown(issues: IssueStatusAndSeverity[]): ScorePart[] {
+  const parts: ScorePart[] = [];
+  for (const severity of SEVERITIES) {
+    const count = issues.filter(
+      (issue) => isActive(issue) && issue.severity === severity,
+    ).length;
+    if (count > 0) {
+      parts.push({
+        severity,
+        count,
+        points: count * SEVERITY_POINTS[severity],
+      });
+    }
+  }
+  return parts;
 }

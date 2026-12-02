@@ -6,13 +6,17 @@ import type { SeverityFilter, SortBy } from '../lib/assetRows';
 import { AssetsTable } from '../components/AssetsTable';
 import { Filters } from '../components/Filters';
 import { SummaryCards } from '../components/SummaryCards';
+import { RiskScoreHelp } from '../components/RiskScoreHelp';
 import { summarize } from '../lib/summary';
 import { Loading } from '../components/Loading';
 import { ErrorState } from '../components/ErrorState';
 import { EmptyState } from '../components/EmptyState';
 import { Button } from '../components/ui/Button';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import styles from './DashboardPage.module.css';
 
 export function DashboardPage() {
+  useDocumentTitle('Security overview');
   const { status, error, assets, issues, reload } = useIssuesContext();
 
   // Filter and sort choices only matter on this page, so they live here, not in Context.
@@ -43,8 +47,10 @@ export function DashboardPage() {
 
   return (
     <>
-      <h1>Security overview</h1>
-      <p className="muted">Public web assets and their security issues.</p>
+      <h1 tabIndex={-1}>Security overview</h1>
+      <p className={styles.subtitle}>
+        Public web assets and their security issues.
+      </p>
 
       {status === 'loading' && <Loading />}
       {status === 'error' && (
@@ -72,8 +78,10 @@ export function DashboardPage() {
             onClear={clearFilters}
           />
 
+          <RiskScoreHelp />
+
           {/* aria-live: screen readers announce the new count after each change. */}
-          <p className="muted small results-count" aria-live="polite">
+          <p className={styles.count} aria-live="polite">
             Showing {rows.length} of {allRows.length} assets
           </p>
 

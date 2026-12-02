@@ -22,6 +22,9 @@
   --color-success: #067647;
   --color-success-bg: #e3f6ec;
 
+  /* Shadow that hints a box can scroll sideways */
+  --color-scroll-shadow: rgba(16, 24, 40, 0.3);
+
   /* Severity (always shown together with a text label) */
   --color-critical: #b42318;
   --color-critical-bg: #fde8e7;
@@ -68,6 +71,8 @@
     --color-danger-bg: #3a1714;
     --color-success: #6fdba5;
     --color-success-bg: #12301f;
+
+    --color-scroll-shadow: rgba(0, 0, 0, 0.95);
 
     --color-critical: #ff8a80;
     --color-critical-bg: #3a1714;

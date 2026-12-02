@@ -1,18 +1,22 @@
+import { Card } from './ui/Card';
 import { Button } from './ui/Button';
+import styles from './States.module.css';
 
-// role="alert" makes screen readers read the error out right away.
 interface ErrorStateProps {
   message: string;
   onRetry: () => void;
 }
 
+// role="alert" makes screen readers read the error out right away.
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
-    <div className="state-box state-box--error" role="alert">
-      <p>
-        <strong>Something went wrong.</strong> {message}
-      </p>
+    <Card className={`${styles.box} ${styles.error}`}>
+      <div role="alert">
+        <p>
+          <strong>Something went wrong.</strong> {message}
+        </p>
+      </div>
       <Button onClick={onRetry}>Try again</Button>
-    </div>
+    </Card>
   );
 }

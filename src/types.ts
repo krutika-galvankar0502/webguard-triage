@@ -35,6 +35,13 @@ export interface Issue {
 // Most severe first, so lists and filters show them in this order.
 export const SEVERITIES: Severity[] = ['critical', 'high', 'medium', 'low'];
 
+export const SEVERITY_LABELS: Record<Severity, string> = {
+  critical: 'Critical',
+  high: 'High',
+  medium: 'Medium',
+  low: 'Low',
+};
+
 export const STATUSES: IssueStatus[] = [
   'open',
   'in_progress',

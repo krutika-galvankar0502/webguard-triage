@@ -1,0 +1,17 @@
+/* Shared look for the loading, empty and error states. */
+.box {
+  margin-top: var(--space-4);
+  padding: var(--space-6);
+  text-align: center;
+  border-style: dashed;
+}
+
+.error {
+  border-style: solid;
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.box p {
+  margin: 0 0 var(--space-3);
+}

@@ -1,4 +1,4 @@
-import { riskScore, isOverdue, daysOpen } from './risk';
+import { riskScore, isOverdue, daysOpen, scoreBreakdown } from './risk';
 import type { Issue } from '../types';
 
 // A fixed "today" so the tests give the same result on any day.
@@ -68,5 +68,33 @@ describe('isOverdue', () => {
 describe('daysOpen', () => {
   it('counts whole days only', () => {
     expect(daysOpen(issueFound(3.5, {}), NOW)).toBe(3);
+  });
+});
+
+describe('scoreBreakdown', () => {
+  it('lists points per severity for active issues, most severe first', () => {
+    const issues: Pick<Issue, 'severity' | 'status'>[] = [
+      { severity: 'high', status: 'open' },
+      { severity: 'critical', status: 'open' },
+      { severity: 'high', status: 'in_progress' },
+      { severity: 'low', status: 'resolved' }, // not active, so not listed
+    ];
+    expect(scoreBreakdown(issues)).toEqual([
+      { severity: 'critical', count: 1, points: 10 },
+      { severity: 'high', count: 2, points: 10 },
+    ]);
+  });
+
+  it('adds up to the same number as riskScore', () => {
+    const issues: Pick<Issue, 'severity' | 'status'>[] = [
+      { severity: 'critical', status: 'open' },
+      { severity: 'medium', status: 'open' },
+      { severity: 'medium', status: 'in_progress' },
+    ];
+    const total = scoreBreakdown(issues).reduce(
+      (sum, part) => sum + part.points,
+      0,
+    );
+    expect(total).toBe(riskScore(issues));
   });
 });

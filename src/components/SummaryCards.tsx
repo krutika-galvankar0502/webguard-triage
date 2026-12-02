@@ -1,6 +1,8 @@
 import type { Summary } from '../lib/summary';
+import { Card } from './ui/Card';
+import styles from './SummaryCards.module.css';
 
-interface Card {
+interface SummaryItem {
   label: string;
   value: number;
   hint: string;
@@ -8,7 +10,7 @@ interface Card {
 }
 
 export function SummaryCards({ summary }: { summary: Summary }) {
-  const cards: Card[] = [
+  const items: SummaryItem[] = [
     {
       label: 'Active issues',
       value: summary.activeCount,
@@ -31,18 +33,17 @@ export function SummaryCards({ summary }: { summary: Summary }) {
 
   return (
     // A list, so screen readers say "list, 3 items" and read each card in order.
-    <ul className="summary" aria-label="Summary">
-      {cards.map((card) => (
-        <li
-          key={card.label}
-          className={
-            card.alert ? 'summary-card summary-card--alert' : 'summary-card'
-          }
+    <ul className={styles.list} aria-label="Summary">
+      {items.map((item) => (
+        <Card
+          as="li"
+          key={item.label}
+          className={item.alert ? styles.alert : ''}
         >
-          <span className="summary-label">{card.label}</span>
-          <span className="summary-value">{card.value}</span>
-          <span className="muted small">{card.hint}</span>
-        </li>
+          <span className={styles.label}>{item.label}</span>
+          <span className={styles.value}>{item.value}</span>
+          <span className={styles.hint}>{item.hint}</span>
+        </Card>
       ))}
     </ul>
   );

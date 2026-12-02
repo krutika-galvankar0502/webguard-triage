@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useIssuesContext } from '../context/IssuesContext';
-import { riskScore } from '../lib/risk';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { riskScore, scoreBreakdown, SEVERITY_POINTS } from '../lib/risk';
 import { summarize } from '../lib/summary';
 import { sortIssues } from '../lib/issues';
 import { Card } from '../components/ui/Card';
@@ -17,6 +18,7 @@ export function AssetDetailPage() {
   const { status, error, assets, issues, reload } = useIssuesContext();
 
   const asset = assets.find((item) => item.id === id);
+  useDocumentTitle(asset ? asset.name : 'Asset');
   // Recalculated from Context, so a status change updates these numbers automatically.
   const assetIssues = useMemo(
     () => issues.filter((issue) => issue.assetId === id),
@@ -24,6 +26,7 @@ export function AssetDetailPage() {
   );
   const sortedIssues = useMemo(() => sortIssues(assetIssues), [assetIssues]);
   const summary = useMemo(() => summarize(assetIssues), [assetIssues]);
+  const breakdown = useMemo(() => scoreBreakdown(assetIssues), [assetIssues]);
 
   if (status === 'loading') return <Loading message="Loading asset…" />;
   if (status === 'error') {
@@ -45,7 +48,7 @@ export function AssetDetailPage() {
       <Link to="/" className={styles.back}>
         ← All assets
       </Link>
-      <h1>{asset.name}</h1>
+      <h1 tabIndex={-1}>{asset.name}</h1>
 
       <Card as="section" className={styles.header}>
         <dl className={styles.facts}>
@@ -77,9 +80,27 @@ export function AssetDetailPage() {
           </div>
           <div>
             <dt>Overdue</dt>
-            <dd>{summary.overdueCount}</dd>
+            {/* Red when something is overdue, same as the dashboard table. */}
+            <dd
+              className={summary.overdueCount > 0 ? styles.danger : undefined}
+            >
+              {summary.overdueCount}
+            </dd>
           </div>
         </dl>
+
+        {/* Shows why the score is what it is, e.g. "1 critical × 10 + 2 high × 5". */}
+        <p className={styles.breakdown}>
+          <span className={styles.breakdownLabel}>Score breakdown: </span>
+          {breakdown.length === 0
+            ? 'no open or in-progress issues'
+            : breakdown
+                .map(
+                  (part) =>
+                    `${part.count} ${part.severity} × ${SEVERITY_POINTS[part.severity]}`,
+                )
+                .join(' + ')}
+        </p>
       </Card>
 
       <h2 className={styles.issuesHeading}>Issues ({assetIssues.length})</h2>
