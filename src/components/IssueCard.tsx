@@ -4,7 +4,7 @@ import { daysOpen, isActive, isOverdue, SLA_DAYS } from '../lib/risk';
 import { Card } from './ui/Card';
 import { Badge } from './ui/Badge';
 import { SeverityBadge } from './SeverityBadge';
-import { StatusBadge } from './StatusBadge';
+import { StatusSelect } from './StatusSelect';
 import styles from './IssueCard.module.css';
 
 export function IssueCard({ issue }: { issue: Issue }) {
@@ -24,7 +24,7 @@ export function IssueCard({ issue }: { issue: Issue }) {
             </Badge>
           )}
         </div>
-        <StatusBadge status={issue.status} />
+        <StatusSelect issue={issue} titleId={titleId} />
       </div>
 
       <h3 id={titleId} className={styles.title}>

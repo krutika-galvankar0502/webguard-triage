@@ -1,3 +1,5 @@
+import { Button } from './ui/Button';
+
 // role="alert" makes screen readers read the error out right away.
 interface ErrorStateProps {
   message: string;
@@ -10,9 +12,7 @@ export function ErrorState({ message, onRetry }: ErrorStateProps) {
       <p>
         <strong>Something went wrong.</strong> {message}
       </p>
-      <button type="button" className="button" onClick={onRetry}>
-        Try again
-      </button>
+      <Button onClick={onRetry}>Try again</Button>
     </div>
   );
 }

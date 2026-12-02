@@ -1,0 +1,26 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.field label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.field select {
+  min-height: 34px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font: inherit;
+  color: inherit;
+}
+
+.saving {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}

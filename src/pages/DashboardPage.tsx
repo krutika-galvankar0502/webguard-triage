@@ -10,6 +10,7 @@ import { summarize } from '../lib/summary';
 import { Loading } from '../components/Loading';
 import { ErrorState } from '../components/ErrorState';
 import { EmptyState } from '../components/EmptyState';
+import { Button } from '../components/ui/Button';
 
 export function DashboardPage() {
   const { status, error, assets, issues, reload } = useIssuesContext();
@@ -81,9 +82,7 @@ export function DashboardPage() {
               title="No assets match your filters"
               message="Try a different search or severity."
             >
-              <button type="button" className="button" onClick={clearFilters}>
-                Clear filters
-              </button>
+              <Button onClick={clearFilters}>Clear filters</Button>
             </EmptyState>
           ) : (
             <AssetsTable rows={rows} />

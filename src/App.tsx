@@ -3,6 +3,7 @@ import { IssuesProvider } from './context/IssuesProvider';
 import { DashboardPage } from './pages/DashboardPage';
 import { AssetDetailPage } from './pages/AssetDetailPage';
 import { EmptyState } from './components/EmptyState';
+import { StatusNotice } from './components/StatusNotice';
 
 // Routes are separate from <BrowserRouter> so tests can render them inside a MemoryRouter.
 export function AppRoutes() {
@@ -27,6 +28,7 @@ export function AppRoutes() {
           />
         </Routes>
       </main>
+      <StatusNotice />
     </IssuesProvider>
   );
 }

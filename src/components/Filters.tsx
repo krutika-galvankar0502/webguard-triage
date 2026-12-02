@@ -1,4 +1,5 @@
 import { SEVERITIES } from '../types';
+import { Button } from './ui/Button';
 import { SORT_OPTIONS } from '../lib/assetRows';
 import type { SeverityFilter, SortBy } from '../lib/assetRows';
 
@@ -72,14 +73,9 @@ export function Filters({
         </select>
       </div>
 
-      <button
-        type="button"
-        className="button button--secondary"
-        onClick={onClear}
-        disabled={!hasFilters}
-      >
+      <Button variant="secondary" onClick={onClear} disabled={!hasFilters}>
         Clear filters
-      </button>
+      </Button>
     </div>
   );
 }
