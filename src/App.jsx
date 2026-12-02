@@ -1,12 +1,5 @@
-
-
 function App() {
-
-  return (
-    <>
-<h1>WebGuard Triage</h1>.
-    </>
-  )
+  return <h1>WebGuard Triage</h1>;
 }
 
-export default App
+export default App;
