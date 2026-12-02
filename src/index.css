@@ -110,6 +110,43 @@ button:disabled {
   color: var(--text);
 }
 
+/* ---------- Summary cards ---------- */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* A thick left border marks cards that need attention (the hint text says why). */
+.summary-card--alert {
+  border-left: 4px solid var(--danger);
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.summary-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 /* ---------- Filters ---------- */
 
 .filters {
@@ -216,6 +253,11 @@ button:disabled {
 @media (max-width: 640px) {
   .main {
     padding: 16px 12px;
+  }
+
+  /* Cards and filters stack on small screens. */
+  .summary {
+    grid-template-columns: 1fr;
   }
 
   /* Stack the filters, one per line. */

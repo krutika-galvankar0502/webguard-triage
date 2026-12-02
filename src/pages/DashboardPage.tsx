@@ -5,6 +5,8 @@ import { buildAssetRows, filterRows, sortRows } from '../lib/assetRows';
 import type { SeverityFilter, SortBy } from '../lib/assetRows';
 import { AssetsTable } from '../components/AssetsTable';
 import { Filters } from '../components/Filters';
+import { SummaryCards } from '../components/SummaryCards';
+import { summarize } from '../lib/summary';
 import { Loading } from '../components/Loading';
 import { ErrorState } from '../components/ErrorState';
 import { EmptyState } from '../components/EmptyState';
@@ -30,6 +32,9 @@ export function DashboardPage() {
     [allRows, debouncedSearch, severity, sortBy],
   );
 
+  // Headline numbers cover all assets, so they don't change while filtering.
+  const summary = useMemo(() => summarize(issues), [issues]);
+
   function clearFilters() {
     setSearch('');
     setSeverity('all');
@@ -54,6 +59,8 @@ export function DashboardPage() {
 
       {status === 'ready' && allRows.length > 0 && (
         <>
+          <SummaryCards summary={summary} />
+
           <Filters
             search={search}
             severity={severity}
