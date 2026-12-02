@@ -1,0 +1,338 @@
+{
+  "assets": [
+    {
+      "id": "asset-1",
+      "name": "Checkout",
+      "url": "https://checkout.acme.example",
+      "environment": "production",
+      "ownerTeam": "Payments",
+      "internetFacing": true
+    },
+    {
+      "id": "asset-2",
+      "name": "Public API",
+      "url": "https://api.acme.example",
+      "environment": "production",
+      "ownerTeam": "Platform",
+      "internetFacing": true
+    },
+    {
+      "id": "asset-3",
+      "name": "Main website",
+      "url": "https://www.acme.example",
+      "environment": "production",
+      "ownerTeam": "Growth",
+      "internetFacing": true
+    },
+    {
+      "id": "asset-4",
+      "name": "Customer portal",
+      "url": "https://portal.acme.example",
+      "environment": "production",
+      "ownerTeam": "Identity",
+      "internetFacing": true
+    },
+    {
+      "id": "asset-5",
+      "name": "Login service",
+      "url": "https://login.acme.example",
+      "environment": "production",
+      "ownerTeam": "Identity",
+      "internetFacing": true
+    },
+    {
+      "id": "asset-6",
+      "name": "Marketing blog",
+      "url": "https://blog.acme.example",
+      "environment": "production",
+      "ownerTeam": "Growth",
+      "internetFacing": true
+    },
+    {
+      "id": "asset-7",
+      "name": "Status page",
+      "url": "https://status.acme.example",
+      "environment": "production",
+      "ownerTeam": "Platform",
+      "internetFacing": true
+    },
+    {
+      "id": "asset-8",
+      "name": "Checkout (staging)",
+      "url": "https://checkout.staging.acme.example",
+      "environment": "staging",
+      "ownerTeam": "Payments",
+      "internetFacing": false
+    }
+  ],
+  "issues": [
+    {
+      "id": "issue-1",
+      "assetId": "asset-1",
+      "title": "Public /.env file",
+      "category": "exposed_resource",
+      "severity": "critical",
+      "description": "An environment file is publicly downloadable and may contain secrets.",
+      "recommendation": "Block the file at the web server, remove it from the web root, and rotate any secrets it contained.",
+      "daysAgo": 12,
+      "status": "open"
+    },
+    {
+      "id": "issue-2",
+      "assetId": "asset-1",
+      "title": "jQuery 1.12.4 with known XSS",
+      "category": "vulnerable_library",
+      "severity": "high",
+      "cveId": "CVE-2020-11022",
+      "description": "jQuery before 3.5.0 can run untrusted HTML passed to DOM methods.",
+      "recommendation": "Upgrade jQuery to 3.5.0 or later.",
+      "daysAgo": 45,
+      "status": "open"
+    },
+    {
+      "id": "issue-3",
+      "assetId": "asset-1",
+      "title": "Session cookie missing Secure flag",
+      "category": "cookies",
+      "severity": "high",
+      "description": "The session cookie can be sent over plain HTTP.",
+      "recommendation": "Set the Secure attribute on all session cookies.",
+      "daysAgo": 8,
+      "status": "in_progress"
+    },
+    {
+      "id": "issue-4",
+      "assetId": "asset-1",
+      "title": "Missing Content-Security-Policy header",
+      "category": "headers",
+      "severity": "medium",
+      "description": "Without a Content-Security-Policy, injected scripts are not restricted.",
+      "recommendation": "Add a Content-Security-Policy header, starting in report-only mode.",
+      "daysAgo": 30,
+      "status": "open"
+    },
+    {
+      "id": "issue-5",
+      "assetId": "asset-2",
+      "title": "TLS certificate expires in 9 days",
+      "category": "tls",
+      "severity": "critical",
+      "description": "The certificate will expire soon. Clients will fail to connect after expiry.",
+      "recommendation": "Renew the certificate and turn on automatic renewal.",
+      "daysAgo": 3,
+      "status": "open"
+    },
+    {
+      "id": "issue-6",
+      "assetId": "asset-2",
+      "title": "TLS 1.0 and 1.1 enabled",
+      "category": "tls",
+      "severity": "high",
+      "description": "Old TLS versions are accepted and are open to known downgrade attacks.",
+      "recommendation": "Allow only TLS 1.2 and 1.3.",
+      "daysAgo": 60,
+      "status": "open"
+    },
+    {
+      "id": "issue-7",
+      "assetId": "asset-2",
+      "title": "Missing Strict-Transport-Security header",
+      "category": "headers",
+      "severity": "medium",
+      "description": "Without HSTS, browsers can be downgraded to plain HTTP on first visit.",
+      "recommendation": "Send Strict-Transport-Security: max-age=31536000; includeSubDomains.",
+      "daysAgo": 20,
+      "status": "open"
+    },
+    {
+      "id": "issue-8",
+      "assetId": "asset-2",
+      "title": "Lodash 4.17.15 prototype pollution",
+      "category": "vulnerable_library",
+      "severity": "high",
+      "cveId": "CVE-2020-8203",
+      "description": "The zipObjectDeep function allows prototype pollution.",
+      "recommendation": "Upgrade Lodash to 4.17.21 or later.",
+      "daysAgo": 90,
+      "status": "resolved"
+    },
+    {
+      "id": "issue-9",
+      "assetId": "asset-3",
+      "title": "Admin panel reachable at /admin",
+      "category": "exposed_resource",
+      "severity": "critical",
+      "description": "An admin login page is reachable from the public internet.",
+      "recommendation": "Restrict /admin to the VPN or an IP allowlist and require SSO.",
+      "daysAgo": 20,
+      "status": "open"
+    },
+    {
+      "id": "issue-10",
+      "assetId": "asset-3",
+      "title": "Bootstrap 3.3.7 with known XSS",
+      "category": "vulnerable_library",
+      "severity": "medium",
+      "cveId": "CVE-2019-8331",
+      "description": "The tooltip data-template attribute is open to XSS.",
+      "recommendation": "Upgrade Bootstrap to 3.4.1 or later.",
+      "daysAgo": 75,
+      "status": "open"
+    },
+    {
+      "id": "issue-11",
+      "assetId": "asset-3",
+      "title": "HTTPS page loads HTTP images",
+      "category": "mixed_content",
+      "severity": "low",
+      "description": "Some images are loaded over plain HTTP.",
+      "recommendation": "Serve all images over HTTPS.",
+      "daysAgo": 40,
+      "status": "open"
+    },
+    {
+      "id": "issue-12",
+      "assetId": "asset-3",
+      "title": "Missing X-Frame-Options header",
+      "category": "headers",
+      "severity": "low",
+      "description": "The page can be framed by other sites, which allows clickjacking.",
+      "recommendation": "Send X-Frame-Options: DENY or use CSP frame-ancestors 'none'.",
+      "daysAgo": 100,
+      "status": "accepted_risk"
+    },
+    {
+      "id": "issue-13",
+      "assetId": "asset-4",
+      "title": "Session cookie missing HttpOnly flag",
+      "category": "cookies",
+      "severity": "high",
+      "description": "Scripts can read the session cookie, which makes XSS more damaging.",
+      "recommendation": "Set the HttpOnly attribute on the session cookie.",
+      "daysAgo": 35,
+      "status": "open"
+    },
+    {
+      "id": "issue-14",
+      "assetId": "asset-4",
+      "title": "HTTPS page loads HTTP script",
+      "category": "mixed_content",
+      "severity": "high",
+      "description": "A script is loaded over plain HTTP and can be changed in transit.",
+      "recommendation": "Load the script over HTTPS or host it locally.",
+      "daysAgo": 10,
+      "status": "open"
+    },
+    {
+      "id": "issue-15",
+      "assetId": "asset-4",
+      "title": "Directory listing enabled",
+      "category": "exposed_resource",
+      "severity": "medium",
+      "description": "The server lists the contents of folders that have no index file.",
+      "recommendation": "Turn off directory listing in the web server configuration.",
+      "daysAgo": 65,
+      "status": "open"
+    },
+    {
+      "id": "issue-16",
+      "assetId": "asset-5",
+      "title": "Weak cipher suites offered",
+      "category": "tls",
+      "severity": "medium",
+      "description": "The server offers outdated CBC-mode and 3DES cipher suites.",
+      "recommendation": "Allow only modern cipher suites.",
+      "daysAgo": 25,
+      "status": "in_progress"
+    },
+    {
+      "id": "issue-17",
+      "assetId": "asset-5",
+      "title": "Cookie missing SameSite attribute",
+      "category": "cookies",
+      "severity": "low",
+      "description": "Cookies without SameSite may be sent on cross-site requests.",
+      "recommendation": "Set SameSite=Lax on all cookies.",
+      "daysAgo": 15,
+      "status": "open"
+    },
+    {
+      "id": "issue-18",
+      "assetId": "asset-5",
+      "title": "Missing Content-Security-Policy header",
+      "category": "headers",
+      "severity": "high",
+      "description": "The login page has no Content-Security-Policy, so injected scripts could steal credentials.",
+      "recommendation": "Add a strict Content-Security-Policy header.",
+      "daysAgo": 5,
+      "status": "resolved"
+    },
+    {
+      "id": "issue-19",
+      "assetId": "asset-6",
+      "title": "jQuery 1.12.4 with known XSS",
+      "category": "vulnerable_library",
+      "severity": "medium",
+      "cveId": "CVE-2020-11022",
+      "description": "jQuery before 3.5.0 can run untrusted HTML passed to DOM methods.",
+      "recommendation": "Upgrade jQuery to 3.5.0 or later.",
+      "daysAgo": 50,
+      "status": "open"
+    },
+    {
+      "id": "issue-20",
+      "assetId": "asset-6",
+      "title": "HTTPS page loads HTTP images",
+      "category": "mixed_content",
+      "severity": "low",
+      "description": "Some images are loaded over plain HTTP.",
+      "recommendation": "Serve all images over HTTPS.",
+      "daysAgo": 95,
+      "status": "open"
+    },
+    {
+      "id": "issue-21",
+      "assetId": "asset-8",
+      "title": "Public /.env file",
+      "category": "exposed_resource",
+      "severity": "high",
+      "description": "An environment file is publicly downloadable and may contain secrets.",
+      "recommendation": "Remove it from the web root and rotate any secrets it contained.",
+      "daysAgo": 18,
+      "status": "open"
+    },
+    {
+      "id": "issue-22",
+      "assetId": "asset-8",
+      "title": "TLS certificate expired",
+      "category": "tls",
+      "severity": "medium",
+      "description": "The staging certificate has expired.",
+      "recommendation": "Renew the certificate and turn on automatic renewal.",
+      "daysAgo": 70,
+      "status": "accepted_risk"
+    },
+    {
+      "id": "issue-23",
+      "assetId": "asset-8",
+      "title": "Directory listing enabled",
+      "category": "exposed_resource",
+      "severity": "low",
+      "description": "The server lists the contents of folders that have no index file.",
+      "recommendation": "Turn off directory listing in the web server configuration.",
+      "daysAgo": 30,
+      "status": "open"
+    },
+    {
+      "id": "issue-24",
+      "assetId": "asset-1",
+      "title": "Missing Strict-Transport-Security header",
+      "category": "headers",
+      "severity": "low",
+      "description": "Without HSTS, browsers can be downgraded to plain HTTP on first visit.",
+      "recommendation": "Send Strict-Transport-Security: max-age=31536000.",
+      "daysAgo": 120,
+      "status": "resolved"
+    }
+  ]
+}
