@@ -1,0 +1,48 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 1px var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.critical {
+  color: var(--color-critical);
+  background: var(--color-critical-bg);
+}
+
+.high {
+  color: var(--color-high);
+  background: var(--color-high-bg);
+}
+
+.medium {
+  color: var(--color-medium);
+  background: var(--color-medium-bg);
+}
+
+.low {
+  color: var(--color-low);
+  background: var(--color-low-bg);
+}
+
+.neutral {
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+}
+
+.success {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+/* Dashed border so "danger" looks different from "critical" even without color. */
+.danger {
+  color: var(--color-danger);
+  background: transparent;
+  border-style: dashed;
+}

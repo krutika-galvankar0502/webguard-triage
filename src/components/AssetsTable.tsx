@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import type { AssetRow } from '../lib/assetRows';
 
 export function AssetsTable({ rows }: { rows: AssetRow[] }) {
@@ -31,7 +32,7 @@ export function AssetsTable({ rows }: { rows: AssetRow[] }) {
           {rows.map((row) => (
             <tr key={row.asset.id}>
               <th scope="row">
-                {row.asset.name}
+                <Link to={`/assets/${row.asset.id}`}>{row.asset.name}</Link>
                 <span className="muted small">{row.asset.url}</span>
               </th>
               <td className="number">

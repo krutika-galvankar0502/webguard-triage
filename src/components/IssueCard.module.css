@@ -1,0 +1,38 @@
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-md);
+}
+
+.meta {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.text {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-sm);
+}
+
+/* Resolved and accepted-risk issues step back visually. */
+.closed {
+  background: var(--color-surface-muted);
+}
+
+.closed .title {
+  color: var(--color-text-muted);
+}
