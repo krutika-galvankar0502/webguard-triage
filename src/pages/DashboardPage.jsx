@@ -1,7 +1,8 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useIssuesContext } from '../context/IssuesContext.js';
-import { buildAssetRows, sortByRisk } from '../lib/assetRows.js';
+import { buildAssetRows, filterRows, sortRows } from '../lib/assetRows.js';
 import { AssetsTable } from '../components/AssetsTable.jsx';
+import { Filters } from '../components/Filters.jsx';
 import { Loading } from '../components/Loading.jsx';
 import { ErrorState } from '../components/ErrorState.jsx';
 import { EmptyState } from '../components/EmptyState.jsx';
@@ -9,26 +10,72 @@ import { EmptyState } from '../components/EmptyState.jsx';
 export function DashboardPage() {
   const { status, error, assets, issues, reload } = useIssuesContext();
 
-  // Only recalculate when the data changes, not on every render.
-  const rows = useMemo(
-    () => sortByRisk(buildAssetRows(assets, issues)),
+  // Filter and sort choices only matter on this page, so they live here, not in Context.
+  const [search, setSearch] = useState('');
+  const [severity, setSeverity] = useState('all');
+  const [sortBy, setSortBy] = useState('riskScore');
+
+  // Only recalculate when the data or a choice changes.
+  const allRows = useMemo(
+    () => buildAssetRows(assets, issues),
     [assets, issues],
   );
+  const rows = useMemo(
+    () => sortRows(filterRows(allRows, search, severity), sortBy),
+    [allRows, search, severity, sortBy],
+  );
+
+  function clearFilters() {
+    setSearch('');
+    setSeverity('all');
+  }
 
   return (
     <>
       <h1>Security overview</h1>
-      <p className="muted">Public web assets, riskiest first.</p>
+      <p className="muted">Public web assets and their security issues.</p>
 
       {status === 'loading' && <Loading />}
       {status === 'error' && <ErrorState message={error} onRetry={reload} />}
-      {status === 'ready' && rows.length === 0 && (
+
+      {status === 'ready' && allRows.length === 0 && (
         <EmptyState
           title="No assets yet"
           message="Assets appear here after their first scan."
         />
       )}
-      {status === 'ready' && rows.length > 0 && <AssetsTable rows={rows} />}
+
+      {status === 'ready' && allRows.length > 0 && (
+        <>
+          <Filters
+            search={search}
+            severity={severity}
+            sortBy={sortBy}
+            onSearchChange={setSearch}
+            onSeverityChange={setSeverity}
+            onSortChange={setSortBy}
+            onClear={clearFilters}
+          />
+
+          {/* aria-live: screen readers announce the new count after each change. */}
+          <p className="muted small results-count" aria-live="polite">
+            Showing {rows.length} of {allRows.length} assets
+          </p>
+
+          {rows.length === 0 ? (
+            <EmptyState
+              title="No assets match your filters"
+              message="Try a different search or severity."
+            >
+              <button type="button" className="button" onClick={clearFilters}>
+                Clear filters
+              </button>
+            </EmptyState>
+          ) : (
+            <AssetsTable rows={rows} />
+          )}
+        </>
+      )}
     </>
   );
 }

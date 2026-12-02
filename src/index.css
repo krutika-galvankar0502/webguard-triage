@@ -99,6 +99,65 @@ h1 {
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button--secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* ---------- Filters ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+}
+
+/* The search box takes the leftover space. */
+.field--wide {
+  flex: 1;
+  min-width: 220px;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field input,
+.field select {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font: inherit;
+  color: inherit;
+}
+
+.results-count {
+  margin: 12px 0 0;
+}
+
 /* ---------- Loading / empty / error ---------- */
 
 .state-box {
@@ -157,5 +216,12 @@ h1 {
 @media (max-width: 640px) {
   .main {
     padding: 16px 12px;
+  }
+
+  /* Stack the filters, one per line. */
+  .field,
+  .field--wide,
+  .filters .button {
+    flex: 1 1 100%;
   }
 }

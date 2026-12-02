@@ -3,7 +3,7 @@
     {
       "id": "asset-1",
       "name": "Checkout",
-      "url": "https://checkout.acme.example",
+      "url": "https://checkout.example.com",
       "environment": "production",
       "ownerTeam": "Payments",
       "internetFacing": true
@@ -11,7 +11,7 @@
     {
       "id": "asset-2",
       "name": "Public API",
-      "url": "https://api.acme.example",
+      "url": "https://api.example.com",
       "environment": "production",
       "ownerTeam": "Platform",
       "internetFacing": true
@@ -19,7 +19,7 @@
     {
       "id": "asset-3",
       "name": "Main website",
-      "url": "https://www.acme.example",
+      "url": "https://www.example.com",
       "environment": "production",
       "ownerTeam": "Growth",
       "internetFacing": true
@@ -27,7 +27,7 @@
     {
       "id": "asset-4",
       "name": "Customer portal",
-      "url": "https://portal.acme.example",
+      "url": "https://portal.example.com",
       "environment": "production",
       "ownerTeam": "Identity",
       "internetFacing": true
@@ -35,7 +35,7 @@
     {
       "id": "asset-5",
       "name": "Login service",
-      "url": "https://login.acme.example",
+      "url": "https://login.example.com",
       "environment": "production",
       "ownerTeam": "Identity",
       "internetFacing": true
@@ -43,7 +43,7 @@
     {
       "id": "asset-6",
       "name": "Marketing blog",
-      "url": "https://blog.acme.example",
+      "url": "https://blog.example.com",
       "environment": "production",
       "ownerTeam": "Growth",
       "internetFacing": true
@@ -51,7 +51,7 @@
     {
       "id": "asset-7",
       "name": "Status page",
-      "url": "https://status.acme.example",
+      "url": "https://status.example.com",
       "environment": "production",
       "ownerTeam": "Platform",
       "internetFacing": true
@@ -59,7 +59,7 @@
     {
       "id": "asset-8",
       "name": "Checkout (staging)",
-      "url": "https://checkout.staging.acme.example",
+      "url": "https://checkout.staging.example.com",
       "environment": "staging",
       "ownerTeam": "Payments",
       "internetFacing": false
