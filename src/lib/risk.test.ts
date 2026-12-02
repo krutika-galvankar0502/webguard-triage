@@ -1,14 +1,15 @@
-import { riskScore, isOverdue, daysOpen } from './risk.js';
+import { riskScore, isOverdue, daysOpen } from './risk';
+import type { Issue } from '../types';
 
 // A fixed "today" so the tests give the same result on any day.
 const NOW = new Date('2026-12-01T12:00:00Z');
 
 // Builds an issue found `days` days before NOW.
-function issueFound(days, fields) {
+function issueFound(days: number, fields: Partial<Issue>) {
   const discoveredAt = new Date(NOW.getTime() - days * 24 * 60 * 60 * 1000);
   return {
-    status: 'open',
-    severity: 'medium',
+    status: 'open' as const,
+    severity: 'medium' as const,
     ...fields,
     discoveredAt: discoveredAt.toISOString(),
   };
@@ -16,7 +17,7 @@ function issueFound(days, fields) {
 
 describe('riskScore', () => {
   it('adds points for each active issue by severity', () => {
-    const issues = [
+    const issues: Pick<Issue, 'severity' | 'status'>[] = [
       { severity: 'critical', status: 'open' },
       { severity: 'high', status: 'in_progress' },
       { severity: 'medium', status: 'open' },
@@ -26,7 +27,7 @@ describe('riskScore', () => {
   });
 
   it('ignores resolved and accepted-risk issues', () => {
-    const issues = [
+    const issues: Pick<Issue, 'severity' | 'status'>[] = [
       { severity: 'critical', status: 'resolved' },
       { severity: 'critical', status: 'accepted_risk' },
       { severity: 'high', status: 'open' },

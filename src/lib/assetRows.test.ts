@@ -1,5 +1,8 @@
-import { buildAssetRows, filterRows, sortRows } from './assetRows.js';
+import { buildAssetRows, filterRows, sortRows } from './assetRows';
+import type { AssetRow } from './assetRows';
+import type { Asset, Issue } from '../types';
 
+// Test data only fills the fields these functions read, so we cast to the full types.
 const assets = [
   { id: 'a1', name: 'Blog', url: 'https://blog.example', ownerTeam: 'Growth' },
   {
@@ -9,7 +12,7 @@ const assets = [
     ownerTeam: 'Payments',
   },
   { id: 'a3', name: 'API', url: 'https://api.example', ownerTeam: 'Platform' },
-];
+] as Asset[];
 
 const today = new Date().toISOString();
 const issues = [
@@ -35,10 +38,10 @@ const issues = [
     status: 'open',
     discoveredAt: today,
   },
-];
+] as Issue[];
 
 const rows = buildAssetRows(assets, issues);
-const names = (list) => list.map((row) => row.asset.name);
+const names = (list: AssetRow[]) => list.map((row) => row.asset.name);
 
 describe('buildAssetRows', () => {
   it('makes one row per asset with its numbers', () => {

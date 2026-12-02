@@ -1,13 +1,25 @@
 import { useEffect, useState } from 'react';
-import { fetchData } from '../api/client.js';
+import { fetchData } from '../api/client';
+import type { Asset, Issue } from '../types';
+
+export type LoadStatus = 'loading' | 'error' | 'ready';
+
+// Everything the hook gives to the rest of the app.
+export interface IssuesState {
+  assets: Asset[];
+  issues: Issue[];
+  status: LoadStatus;
+  error: string | null;
+  reload: () => void;
+}
 
 // Loads assets and issues, and keeps track of loading and errors.
 // Components don't call the API themselves; they get everything from here.
-export function useIssues() {
-  const [assets, setAssets] = useState([]);
-  const [issues, setIssues] = useState([]);
-  const [status, setStatus] = useState('loading'); // 'loading' | 'error' | 'ready'
-  const [error, setError] = useState(null);
+export function useIssues(): IssuesState {
+  const [assets, setAssets] = useState<Asset[]>([]);
+  const [issues, setIssues] = useState<Issue[]>([]);
+  const [status, setStatus] = useState<LoadStatus>('loading');
+  const [error, setError] = useState<string | null>(null);
   // Changing this number makes the effect below run again. That is how "Try again" works.
   const [reloadCount, setReloadCount] = useState(0);
 
@@ -24,7 +36,8 @@ export function useIssues() {
         setStatus('ready');
       } catch (err) {
         if (ignore) return;
-        setError(err.message);
+        // A thrown value isn't always an Error, so check before reading .message.
+        setError(err instanceof Error ? err.message : 'Something went wrong.');
         setStatus('error');
       }
     }

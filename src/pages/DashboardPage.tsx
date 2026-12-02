@@ -1,19 +1,20 @@
 import { useMemo, useState } from 'react';
-import { useIssuesContext } from '../context/IssuesContext.js';
-import { buildAssetRows, filterRows, sortRows } from '../lib/assetRows.js';
-import { AssetsTable } from '../components/AssetsTable.jsx';
-import { Filters } from '../components/Filters.jsx';
-import { Loading } from '../components/Loading.jsx';
-import { ErrorState } from '../components/ErrorState.jsx';
-import { EmptyState } from '../components/EmptyState.jsx';
+import { useIssuesContext } from '../context/IssuesContext';
+import { buildAssetRows, filterRows, sortRows } from '../lib/assetRows';
+import type { SeverityFilter, SortBy } from '../lib/assetRows';
+import { AssetsTable } from '../components/AssetsTable';
+import { Filters } from '../components/Filters';
+import { Loading } from '../components/Loading';
+import { ErrorState } from '../components/ErrorState';
+import { EmptyState } from '../components/EmptyState';
 
 export function DashboardPage() {
   const { status, error, assets, issues, reload } = useIssuesContext();
 
   // Filter and sort choices only matter on this page, so they live here, not in Context.
   const [search, setSearch] = useState('');
-  const [severity, setSeverity] = useState('all');
-  const [sortBy, setSortBy] = useState('riskScore');
+  const [severity, setSeverity] = useState<SeverityFilter>('all');
+  const [sortBy, setSortBy] = useState<SortBy>('riskScore');
 
   // Only recalculate when the data or a choice changes.
   const allRows = useMemo(
@@ -36,7 +37,9 @@ export function DashboardPage() {
       <p className="muted">Public web assets and their security issues.</p>
 
       {status === 'loading' && <Loading />}
-      {status === 'error' && <ErrorState message={error} onRetry={reload} />}
+      {status === 'error' && (
+        <ErrorState message={error ?? 'Unknown error.'} onRetry={reload} />
+      )}
 
       {status === 'ready' && allRows.length === 0 && (
         <EmptyState

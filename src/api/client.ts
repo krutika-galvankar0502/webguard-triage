@@ -1,23 +1,30 @@
 import data from '../mock/data.json';
+import type { Asset, Issue, IssueStatus } from '../types';
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
+// What fetchData() returns.
+export interface ScanData {
+  assets: Asset[];
+  issues: Issue[];
+}
+
 // Pretend to be a slow network.
-function wait(ms) {
+function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 // Random delay between 300 and 800 ms.
-function randomDelay() {
+function randomDelay(): number {
   return 300 + Math.random() * 500;
 }
 
 // Add ?fail=1 (loading fails) or ?fail=save (saving fails) to the URL to see error states.
-function getFailMode() {
+function getFailMode(): string | null {
   return new URLSearchParams(window.location.search).get('fail');
 }
 
-export async function fetchData() {
+export async function fetchData(): Promise<ScanData> {
   await wait(randomDelay());
 
   if (getFailMode() === '1') {
@@ -33,10 +40,15 @@ export async function fetchData() {
     ).toISOString(),
   }));
 
-  return { assets: data.assets, issues };
+  // JSON files only know "string", not our exact unions like Severity,
+  // so we tell TypeScript the data matches our types.
+  return { assets: data.assets as Asset[], issues: issues as Issue[] };
 }
 
-export async function updateIssueStatus(issueId, newStatus) {
+export async function updateIssueStatus(
+  issueId: string,
+  newStatus: IssueStatus,
+): Promise<{ id: string; status: IssueStatus }> {
   await wait(randomDelay());
 
   if (getFailMode() === 'save') {

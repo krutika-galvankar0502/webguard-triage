@@ -1,5 +1,5 @@
-import { IssuesProvider } from './context/IssuesProvider.jsx';
-import { DashboardPage } from './pages/DashboardPage.jsx';
+import { IssuesProvider } from './context/IssuesProvider';
+import { DashboardPage } from './pages/DashboardPage';
 
 function App() {
   return (

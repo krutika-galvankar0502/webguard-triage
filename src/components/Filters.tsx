@@ -1,5 +1,16 @@
-import { SEVERITIES } from '../types.js';
-import { SORT_OPTIONS } from '../lib/assetRows.js';
+import { SEVERITIES } from '../types';
+import { SORT_OPTIONS } from '../lib/assetRows';
+import type { SeverityFilter, SortBy } from '../lib/assetRows';
+
+interface FiltersProps {
+  search: string;
+  severity: SeverityFilter;
+  sortBy: SortBy;
+  onSearchChange: (value: string) => void;
+  onSeverityChange: (value: SeverityFilter) => void;
+  onSortChange: (value: SortBy) => void;
+  onClear: () => void;
+}
 
 // Controlled inputs: the page owns the values, this component shows them
 // and reports changes back through the on... props.
@@ -11,7 +22,7 @@ export function Filters({
   onSeverityChange,
   onSortChange,
   onClear,
-}) {
+}: FiltersProps) {
   const hasFilters = search !== '' || severity !== 'all';
 
   return (
@@ -32,7 +43,10 @@ export function Filters({
         <select
           id="severity"
           value={severity}
-          onChange={(event) => onSeverityChange(event.target.value)}
+          // A <select> value is always a plain string; we know it's one of our options.
+          onChange={(event) =>
+            onSeverityChange(event.target.value as SeverityFilter)
+          }
         >
           <option value="all">All</option>
           {SEVERITIES.map((level) => (
@@ -48,7 +62,7 @@ export function Filters({
         <select
           id="sort"
           value={sortBy}
-          onChange={(event) => onSortChange(event.target.value)}
+          onChange={(event) => onSortChange(event.target.value as SortBy)}
         >
           {Object.entries(SORT_OPTIONS).map(([value, label]) => (
             <option key={value} value={value}>

@@ -1,4 +1,6 @@
-export function AssetsTable({ rows }) {
+import type { AssetRow } from '../lib/assetRows';
+
+export function AssetsTable({ rows }: { rows: AssetRow[] }) {
   return (
     // On small screens the table scrolls sideways inside this box.
     // tabIndex lets keyboard users focus the box and scroll it with arrow keys.

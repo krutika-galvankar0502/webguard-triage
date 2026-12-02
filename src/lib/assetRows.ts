@@ -1,7 +1,17 @@
-import { isActive, isOverdue, riskScore } from './risk.js';
+import type { Asset, Issue, Severity } from '../types';
+import { isActive, isOverdue, riskScore } from './risk';
+
+// One row in the dashboard table.
+export interface AssetRow {
+  asset: Asset;
+  issues: Issue[];
+  riskScore: number;
+  activeCount: number;
+  overdueCount: number;
+}
 
 // Turns assets + issues into one row per asset for the dashboard table.
-export function buildAssetRows(assets, issues) {
+export function buildAssetRows(assets: Asset[], issues: Issue[]): AssetRow[] {
   return assets.map((asset) => {
     const assetIssues = issues.filter((issue) => issue.assetId === asset.id);
     return {
@@ -14,10 +24,16 @@ export function buildAssetRows(assets, issues) {
   });
 }
 
+export type SeverityFilter = Severity | 'all';
+
 // Keeps rows that match the search text and the severity filter.
 // search:   matches asset name, URL, owner team, or any issue title or CVE on the asset.
 // severity: 'all', or keep assets with at least one ACTIVE issue of that severity.
-export function filterRows(rows, search, severity) {
+export function filterRows(
+  rows: AssetRow[],
+  search: string,
+  severity: SeverityFilter,
+): AssetRow[] {
   const text = search.trim().toLowerCase();
 
   return rows.filter((row) => {
@@ -39,8 +55,10 @@ export function filterRows(rows, search, severity) {
   });
 }
 
+export type SortBy = 'riskScore' | 'overdueCount' | 'activeCount' | 'name';
+
 // Sort options shown in the dropdown. Numbers sort highest first, names A to Z.
-export const SORT_OPTIONS = {
+export const SORT_OPTIONS: Record<SortBy, string> = {
   riskScore: 'Risk score',
   overdueCount: 'Overdue issues',
   activeCount: 'Active issues',
@@ -48,7 +66,7 @@ export const SORT_OPTIONS = {
 };
 
 // Returns a sorted copy. Ties are sorted by name so the order never jumps around.
-export function sortRows(rows, sortBy) {
+export function sortRows(rows: AssetRow[], sortBy: SortBy): AssetRow[] {
   return [...rows].sort((a, b) => {
     if (sortBy !== 'name' && b[sortBy] !== a[sortBy]) {
       return b[sortBy] - a[sortBy];

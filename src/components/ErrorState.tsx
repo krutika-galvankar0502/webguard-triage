@@ -1,5 +1,10 @@
 // role="alert" makes screen readers read the error out right away.
-export function ErrorState({ message, onRetry }) {
+interface ErrorStateProps {
+  message: string;
+  onRetry: () => void;
+}
+
+export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
     <div className="state-box state-box--error" role="alert">
       <p>
